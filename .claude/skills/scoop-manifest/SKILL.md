@@ -51,8 +51,8 @@ array. The script decodes it. If no `.sha256` asset exists, the script downloads
 ## Step 3 — Write `bucket/<app>.json`
 
 Follow the existing manifests in the bucket for style (4-space indent, key order:
-version, description, homepage, license, architecture, extract_dir/pre_install, bin, shortcuts,
-persist, checkver, autoupdate, notes).
+version, description, homepage, license, architecture, extract_dir/pre_install, post_install,
+pre_uninstall, bin, shortcuts, persist, checkver, autoupdate, notes).
 
 - `checkver`: `{ "github": "<repo url>" }`
 - `autoupdate.url`: replace the version in the asset url with `$version`. **When followed by `_` or a
@@ -62,6 +62,48 @@ persist, checkver, autoupdate, notes).
 - Include `arm64` arch when an asset exists.
 - `license`: SPDX id; if `gh repo view` returns null, read `LICENSE` first lines (GPL v3 → `GPL-3.0-only`).
 - Framework-dependent apps (WinUI 3 / .NET runtime / WebView2): mention runtime requirement in `notes`.
+
+## Step 3b — Settings: persist or not
+
+Find where the app writes config before deciding. `gh search code` over the repo for
+`BaseDirectory` / `SpecialFolder` / `user.home` / `APPDATA` / `Config.json` answers it in one call; then
+read the load/save code (`gh api repos/../contents/<file>`).
+
+| Config location | Action |
+|---|---|
+| Outside `$dir` (`%APPDATA%`, `%USERPROFILE%\.app`) | no persist; `notes` say where it lives and that uninstall keeps it (mention any bundled cleanup tool, e.g. MuJing `RemoveConfig.exe --uninstall`) |
+| Directory next to the exe | `"persist": "<dir>"` — safe, scoop creates an empty dir on first install |
+| File next to the exe that ships in the archive | `"persist": "<file>"` — safe, scoop moves the shipped file into persist |
+| File next to the exe that is **created at first run** | **don't use `persist`** — use the copy pattern below |
+
+Why `persist` fails for created-at-runtime files: when neither `$dir\<file>` nor `$persist_dir\<file>`
+exists, scoop creates a **directory** with that name, and the app's first save crashes. Seeding
+an empty file or `{}` in `pre_install` is also unsafe: apps usually branch on `File.Exists` and use
+code-built defaults when absent (LLPlayer: `DefaultEngineConfig()`), while `{}` deserializes to
+constructor defaults, and an empty file fails to parse (LLPlayer shows an error and exits).
+
+Copy pattern (LLPlayer): `pre_uninstall` runs on both `scoop update` (against the old version dir)
+and `scoop uninstall`, with `$dir` and `$persist_dir` set; `post_install` restores into the new dir.
+
+```json
+"post_install": [
+    "'A.json', 'B.json' | ForEach-Object {",
+    "    if (Test-Path \"$persist_dir\\$_\" -PathType Leaf) { Copy-Item \"$persist_dir\\$_\" \"$dir\\$_\" -Force }",
+    "}"
+],
+"pre_uninstall": [
+    "New-Item $persist_dir -ItemType Directory -Force | Out-Null",
+    "'A.json', 'B.json' | ForEach-Object {",
+    "    if (Test-Path \"$dir\\$_\" -PathType Leaf) { Copy-Item \"$dir\\$_\" \"$persist_dir\\$_\" -Force }",
+    "    else { Remove-Item \"$persist_dir\\$_\" -Force -ErrorAction SilentlyContinue }",
+    "}"
+]
+```
+- Copy, not hardlink: `Copy-Item` onto a hardlink of the same file truncates it.
+- Mirror deletions (`else Remove-Item`): otherwise a config the user deleted to reset the app comes back from the stale persist copy on the next update.
+- List **every** config file from the source (LLPlayer has 3, the README hinted at 2).
+- Test the round-trip locally: install → write a dummy config → uninstall (check `$persist_dir`) → install (check restored) → delete it → uninstall+install (check gone). Remove the dummy afterwards.
+- `notes` support `$dir` / `$persist_dir` substitution.
 
 ## Step 4 — Install, verify, commit
 
