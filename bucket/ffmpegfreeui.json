@@ -1,0 +1,65 @@
+{
+    "version": "6.2.32",
+    "description": "3FUI: a friendly Windows GUI for FFmpeg, covering video encoding and format conversion with lots of parameters and presets",
+    "homepage": "https://github.com/Lake1059/FFmpegFreeUI",
+    "license": "MIT",
+    "suggest": {
+        "FFmpeg": "ffmpeg"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.2.32/FFmpegFreeUI.x64.exe#/FFmpegFreeUI.exe",
+            "hash": "29a4d87818c86282b58507cc50d8904835fe0ae7a0bc29a8c7a1590b0c5cfa4c"
+        },
+        "arm64": {
+            "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.2.32/FFmpegFreeUI.arm64.exe#/FFmpegFreeUI.exe",
+            "hash": "b0a6320e16a34090723737838c84e9a0a043fbdb3c3188da1839bb84775abe0f"
+        }
+    },
+    "post_install": [
+        "# Files are restored by copy instead of 'persist': 3FUI creates them at runtime and checks File.Exists,",
+        "# so scoop's placeholder (a directory) would break it",
+        "'Settings.json', 'QueuePendingTasks_v6.json', 'SP_Icon', 'SP_MainTopPanel', 'SP_BackImage', 'FFmpegFreeUISupporter_v6.dll' | ForEach-Object {",
+        "    if (Test-Path \"$persist_dir\\$_\" -PathType Leaf) { Copy-Item \"$persist_dir\\$_\" \"$dir\\$_\" -Force }",
+        "}"
+    ],
+    "pre_uninstall": [
+        "New-Item $persist_dir -ItemType Directory -Force | Out-Null",
+        "'Settings.json', 'QueuePendingTasks_v6.json', 'SP_Icon', 'SP_MainTopPanel', 'SP_BackImage', 'FFmpegFreeUISupporter_v6.dll' | ForEach-Object {",
+        "    # Mirror deletions too, so a file removed to reset 3FUI isn't restored from a stale copy",
+        "    if (Test-Path \"$dir\\$_\" -PathType Leaf) { Copy-Item \"$dir\\$_\" \"$persist_dir\\$_\" -Force }",
+        "    else { Remove-Item \"$persist_dir\\$_\" -Force -ErrorAction SilentlyContinue }",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "FFmpegFreeUI.exe",
+            "FFmpegFreeUI"
+        ]
+    ],
+    "persist": [
+        "Preset_v6",
+        "Plugin",
+        "Agent",
+        "AviSynth",
+        "VapourSynth"
+    ],
+    "checkver": {
+        "github": "https://github.com/Lake1059/FFmpegFreeUI"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/$version/FFmpegFreeUI.x64.exe#/FFmpegFreeUI.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/$version/FFmpegFreeUI.arm64.exe#/FFmpegFreeUI.exe"
+            }
+        }
+    },
+    "notes": [
+        "3FUI calls ffmpeg from PATH (scoop install main/ffmpeg).",
+        "Update via 'scoop update ffmpegfreeui' rather than the built-in updater.",
+        "Settings and custom images are copied to $persist_dir on update/uninstall and restored on install."
+    ]
+}
