@@ -1,12 +1,12 @@
 {
-    "version": "6.21.0",
+    "version": "6.22.1",
     "description": "Video player designed for learning English with bilingual subtitles, dictionary lookup, and AI subtitle tools",
     "homepage": "https://github.com/solidSpoon/DashPlayer",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/solidSpoon/DashPlayer/releases/download/v6.21.0/DashPlayer-6.21.0-full.nupkg#/dl.7z",
-            "hash": "bb4941f636bd9935fc1632c050bd57790cfc7cefa95253e9a2fc81a0ad8d4a19"
+            "url": "https://github.com/solidSpoon/DashPlayer/releases/download/v6.22.1/DashPlayer-6.22.1-full.nupkg#/dl.7z",
+            "hash": "e68497a9b4061ecf264a498fe2f2dea97602f4d44ca83c9bbd16f8cb2f1e155b"
         }
     },
     "extract_dir": "lib\\net45",
