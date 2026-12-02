@@ -3,3 +3,6 @@
 .claude/*
 !.claude/skills/
 
+
+# Shared skills: directory junctions into the ai-skills collection (see AGENTS.md)
+/.claude/skills/create-scoop-manifest/
