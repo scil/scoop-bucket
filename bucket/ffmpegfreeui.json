@@ -1,5 +1,5 @@
 {
-    "version": "6.2.32",
+    "version": "6.6.8",
     "description": "3FUI: a friendly Windows GUI for FFmpeg, covering video encoding and format conversion with lots of parameters and presets",
     "homepage": "https://github.com/Lake1059/FFmpegFreeUI",
     "license": "MIT",
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.2.32/FFmpegFreeUI.x64.exe#/FFmpegFreeUI.exe",
-            "hash": "29a4d87818c86282b58507cc50d8904835fe0ae7a0bc29a8c7a1590b0c5cfa4c"
+            "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.6.8/FFmpegFreeUI.x64.exe#/FFmpegFreeUI.exe",
+            "hash": "c77738ce48dacefbac0f724dbed644ccececdff2c750aeda69ade703dd59e7b5"
         },
         "arm64": {
-            "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.2.32/FFmpegFreeUI.arm64.exe#/FFmpegFreeUI.exe",
-            "hash": "b0a6320e16a34090723737838c84e9a0a043fbdb3c3188da1839bb84775abe0f"
+            "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.6.8/FFmpegFreeUI.arm64.exe#/FFmpegFreeUI.exe",
+            "hash": "386bfc18a8e82a2a05dc35e7227280e6268bc39e7d3319fe5a170f081cb43aaf"
         }
     },
     "post_install": [
