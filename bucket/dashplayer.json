@@ -12,7 +12,7 @@
     "extract_dir": "lib\\net45",
     "shortcuts": [
         [
-            "dash-player.exe",
+            "dashplayer.exe",
             "DashPlayer"
         ]
     ],
