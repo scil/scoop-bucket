@@ -1,0 +1,56 @@
+{
+    "version": "1.0.45",
+    "description": "Gamified desktop IDE for coding agents: watch Claude Code, Codex, Gemini CLI, Cursor CLI or OpenCode work as a game",
+    "homepage": "https://cromma.ai/code",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://github.com/CrommaAI/crommacode/blob/main/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://dl.cromma.ai/code/artifacts/1.0.45/CrommaCode-1.0.45-windows-x64-setup.exe",
+            "hash": "ee7c939f4c78f5b73e7fe1cb90e82d578da9d548167935c3053ae05d4fd17442"
+        }
+    },
+    "installer": {
+        "script": [
+            "$setup = Get-ChildItem \"$dir\\CrommaCode-*-windows-x64-setup.exe\" | Select-Object -First 1",
+            "$proc = Start-Process $setup.FullName -ArgumentList @('--silent', '--no-launch', '--dir', \"`\"$dir`\"\") -Wait -PassThru",
+            "if ($proc.ExitCode -ne 0) { throw \"CrommaCode setup failed with exit code $($proc.ExitCode)\" }",
+            "Remove-Item $setup.FullName -ErrorAction SilentlyContinue"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$unins = \"$dir\\uninstall.exe\"",
+            "if (Test-Path $unins) { Start-Process $unins -ArgumentList @('--uninstall', '--silent', '--dir', \"`\"$dir`\"\") -Wait }",
+            "$key = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\CrommaCode'",
+            "if ((Get-ItemProperty $key -ErrorAction SilentlyContinue).InstallLocation -eq $dir) { Remove-Item $key -Recurse -Force }",
+            "$url = 'HKCU:\\Software\\Classes\\crommacode'",
+            "if ((Get-ItemProperty \"$url\\shell\\open\\command\" -ErrorAction SilentlyContinue).'(default)' -like \"*$dir*\") { Remove-Item $url -Recurse -Force }",
+            "$lnk = \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\CrommaCode.lnk\"",
+            "if ((Test-Path $lnk) -and ((New-Object -ComObject WScript.Shell).CreateShortcut($lnk).TargetPath -like \"$dir\\*\")) { Remove-Item $lnk -Force }"
+        ]
+    },
+    "checkver": {
+        "url": "https://dl.cromma.ai/code/stable/latest.json",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://dl.cromma.ai/code/artifacts/$version/CrommaCode-$version-windows-x64-setup.exe",
+                "hash": {
+                    "url": "https://dl.cromma.ai/code/stable/latest.json",
+                    "jsonpath": "$.platforms['windows-x86_64'].sha256"
+                }
+            }
+        }
+    },
+    "notes": [
+        "The CrommaCode setup makes its own Start Menu shortcut, uninstall registry entry and crommacode:// URL handler. Scoop removes them on uninstall.",
+        "All local state lives in ~/.cromma-bees (set BEES_HOME to move it). Scoop does not persist or remove it.",
+        "On first start, CrommaCode adds crommacode-desktop and crommacode-team skills to ~/.claude/skills, ~/.agents/skills and ~/.config/opencode/skills. Scoop does not remove them.",
+        "CrommaCode updates itself. Prefer 'scoop update crommacode' so that Scoop tracks the installed version."
+    ]
+}
