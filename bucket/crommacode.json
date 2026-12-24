@@ -1,5 +1,5 @@
 {
-    "version": "1.1.2",
+    "version": "1.1.3",
     "description": "Gamified desktop IDE for coding agents: watch Claude Code, Codex, Gemini CLI, Cursor CLI or OpenCode work as a game",
     "homepage": "https://cromma.ai/code",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://dl.cromma.ai/code/artifacts/1.1.2/CrommaCode-1.1.2-windows-x64-setup.exe",
-            "hash": "26cf6840200c18b0d02de2de15298e9c663cac5d577adc5556259af7501af117"
+            "url": "https://dl.cromma.ai/code/artifacts/1.1.3/CrommaCode-1.1.3-windows-x64-setup.exe",
+            "hash": "e2ac441900575eb8bddd0abfff555e47f957dc507f5d4f91004b53e8853ccd58"
         }
     },
     "installer": {
