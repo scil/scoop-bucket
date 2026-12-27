@@ -1,5 +1,5 @@
 {
-    "version": "2.2.3",
+    "version": "2.3.0",
     "description": "Standalone CLIProxyAPI (CPA) usage tracker with SQLite persistence and built-in dashboard",
     "homepage": "https://github.com/Willxup/cpa-usage-keeper",
     "license": "MIT",
@@ -11,14 +11,14 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.2.3/cpa-usage-keeper_v2.2.3_windows_amd64.zip",
-            "hash": "6df9a01eb821109ef5c2944cc0c9d3d4a23823a21590fd62a8180511d90f813d",
-            "extract_dir": "cpa-usage-keeper_v2.2.3_windows_amd64"
+            "url": "https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.3.0/cpa-usage-keeper_v2.3.0_windows_amd64.zip",
+            "hash": "c467cc5b00bd8ba76f156360e087a3549b1815bdbc8666755e55e42df6a61b90",
+            "extract_dir": "cpa-usage-keeper_v2.3.0_windows_amd64"
         },
         "arm64": {
-            "url": "https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.2.3/cpa-usage-keeper_v2.2.3_windows_arm64.zip",
-            "hash": "1c04afe41034e166c68813f09a4fc5178c13d2c2180faaa6e32a3a121cf58a3a",
-            "extract_dir": "cpa-usage-keeper_v2.2.3_windows_arm64"
+            "url": "https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.3.0/cpa-usage-keeper_v2.3.0_windows_arm64.zip",
+            "hash": "2d4073f98857f074a770f809d510ab4bbb757fe803b677b2625e0c5f15ec5349",
+            "extract_dir": "cpa-usage-keeper_v2.3.0_windows_arm64"
         }
     },
     "pre_install": [
